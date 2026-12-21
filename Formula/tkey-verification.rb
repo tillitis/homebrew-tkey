@@ -5,42 +5,35 @@
 class TkeyVerification < Formula
   desc "A program to sign or verify the identity of a Tillitis TKey."
   homepage "https://tillitis.se/"
-  version "1.0.0"
+  version "1.1.0"
   license "GPL-2.0-only"
 
   on_macos do
-    url "https://github.com/tillitis/tkey-verification/releases/download/v1.0.0/tkey-verification_1.0.0_Darwin_universal.tar.gz"
-    sha256 "50004f5b8e24e7343a68658630d04a4e140280109ff9ad320ca6da26cad4b12c"
+    url "https://github.com/tillitis/tkey-verification/releases/download/v1.1.0/tkey-verification_1.1.0_Darwin_universal.tar.gz"
+    sha256 "fabe6e5d7c41bbc1a981fa9abeddd8d29a5a6c8a25b55c76af0ff4276c322832"
 
-    def install
+    define_method(:install) do
       bin.install "tkey-verification"
       man1.install "man/tkey-verification.1"
     end
   end
 
   on_linux do
-    on_intel do
-      if Hardware::CPU.is_64_bit?
-        url "https://github.com/tillitis/tkey-verification/releases/download/v1.0.0/tkey-verification_1.0.0_Linux_amd64.tar.gz"
-        sha256 "5afc12007d486244d20e5a90678c1d320b5086e0600647fa7414824b5bf53412"
-
-        def install
-          bin.install "tkey-verification"
-          man1.install "man/tkey-verification.1"
-        end
+    if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
+      url "https://github.com/tillitis/tkey-verification/releases/download/v1.1.0/tkey-verification_1.1.0_Linux_amd64.tar.gz"
+      sha256 "c52e8d16cabc11bb6b2bddc04be7bbd2da443c4d9fb545e60f7d66fa7e1d5c9d"
+      define_method(:install) do
+        bin.install "tkey-verification"
+        man1.install "man/tkey-verification.1"
       end
     end
-    on_arm do
-      if Hardware::CPU.is_64_bit?
-        url "https://github.com/tillitis/tkey-verification/releases/download/v1.0.0/tkey-verification_1.0.0_Linux_arm64.tar.gz"
-        sha256 "be3a5ada58b7062f43fff626077a4e6ca3851ae948723de45c3c78712d5969fc"
-
-        def install
-          bin.install "tkey-verification"
-          man1.install "man/tkey-verification.1"
-        end
+    if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
+      url "https://github.com/tillitis/tkey-verification/releases/download/v1.1.0/tkey-verification_1.1.0_Linux_arm64.tar.gz"
+      sha256 "65bd223e808749db0f17ee9f930bccad1c0dd2fff422da450a5535389edb2efa"
+      define_method(:install) do
+        bin.install "tkey-verification"
+        man1.install "man/tkey-verification.1"
       end
     end
   end
 end
-
